@@ -1,5 +1,14 @@
 'use client';
+import { useState } from 'react';
 import { Icon, Villager } from './Pix';
+import { SHEETS, SpriteSheet } from './SpriteSheet';
+
+function Portrait({ who }: { who: string }) {
+  const [anim, setAnim] = useState('idle');
+  const [n, setN] = useState(0);
+  if (!SHEETS[who]) return <Villager who={who} scale={4} />;
+  return <SpriteSheet key={n} who={who} anim={anim} scale={2} onTap={() => { setAnim('cheer'); setN(n + 1); }} />;
+}
 
 export default function People({ state }: { state: any }) {
   return (
@@ -10,7 +19,7 @@ export default function People({ state }: { state: any }) {
         {state.villagers.map((v: any) => (
           <section key={v.key} className="card" style={{ padding: 14 }} aria-label={v.name}>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-              <div style={{ background: 'var(--wall)', borderRadius: 12, padding: 6 }}><Villager who={v.key} scale={4} /></div>
+              <div style={{ background: 'var(--wall)', borderRadius: 12, padding: 6 }}><Portrait who={v.key} /></div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 800, fontSize: 18 }}>{v.name} <span className="muted" style={{ fontWeight: 700, fontSize: 14 }}>· {v.role}</span></div>
                 <div style={{ display: 'flex', gap: 3, marginTop: 4 }} aria-label={`Friendship ${Math.min(5, v.affinity)} of 5`}>
