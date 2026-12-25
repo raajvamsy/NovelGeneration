@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 // Same method as the fox on the personal site: one sheet per character, a row per animation,
 // frames drawn cell by cell at 8 fps, standing on the cell's bottom edge.
 export type Anim = { row: number; frames: number; loop?: boolean };
-export type Sheet = { src: string; cell: number; fps: number; anims: Record<string, Anim> };
+export type Sheet = { src: string; cell: number; fps: number; smooth?: boolean; anims: Record<string, Anim> };
 
 export const SHEETS: Record<string, Sheet> = {
+  // Generated once in Flow, sliced, feet aligned and cleaned by scripts/sprites. Walk passes legcheck.py.
   bram: {
-    src: '/sprites/bram.png', cell: 32, fps: 8,
-    anims: { idle: { row: 0, frames: 8 }, walk: { row: 1, frames: 6 }, cheer: { row: 2, frames: 6, loop: false } },
+    src: '/sprites/bram.png', cell: 128, fps: 8, smooth: true,
+    anims: { idle: { row: 0, frames: 4 }, walk: { row: 1, frames: 8 }, cheer: { row: 2, frames: 4, loop: false } },
   },
 };
 
@@ -45,7 +46,7 @@ export function SpriteSheet({ who, anim = 'idle', scale = 4, then = 'idle', onTa
       aria-hidden
       onClick={onTap}
       style={{
-        display: 'inline-block', width: s, height: s, imageRendering: 'pixelated', cursor: onTap ? 'pointer' : undefined,
+        display: 'inline-block', width: s, height: s, imageRendering: sheet.smooth ? 'auto' : 'pixelated', cursor: onTap ? 'pointer' : undefined,
         backgroundImage: `url(${sheet.src})`,
         backgroundSize: `${8 * s}px auto`,
         backgroundPosition: `${-i * s}px ${-a.row * s}px`,
