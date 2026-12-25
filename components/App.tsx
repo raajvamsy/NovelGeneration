@@ -22,6 +22,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('village');
   const [focus, setFocus] = useState<any | null>(null);
   const [reward, setReward] = useState<any | null>(null);
+  const [cheer, setCheer] = useState<{ who: string; at: number } | null>(null);
   const [evening, setEvening] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -55,7 +56,7 @@ export default function App() {
   return (
     <div className="shell">
       <div className="app" style={{ background: dark ? 'var(--ink)' : 'var(--cream)' }}>
-        {tab === 'village' && <Village state={state} onComplete={complete} onFocus={setFocus} onEvening={() => setEvening(true)} />}
+        {tab === 'village' && <Village state={state} cheer={cheer} onComplete={complete} onFocus={setFocus} onEvening={() => setEvening(true)} />}
         {tab === 'quests' && <Quests state={state} setState={setState} toast={setToast} />}
         {tab === 'explore' && <Explore state={state} onDone={async (msg: string) => { setToast(msg); await load(); }} />}
         {tab === 'people' && <People state={state} />}
@@ -70,7 +71,7 @@ export default function App() {
         </nav>
 
         {focus && <FocusTimer quest={focus} onClose={() => setFocus(null)} onFinish={async (note: string, minutes: number) => { const q = focus; setFocus(null); await complete(q, note, minutes); }} />}
-        {reward && <Reward r={reward} state={state} onClose={() => setReward(null)} />}
+        {reward && <Reward r={reward} state={state} onClose={() => { if (reward.villager) setCheer({ who: reward.villager, at: Date.now() }); setReward(null); }} />}
         {evening && state.evening && <Evening state={state} onClose={() => setEvening(false)} onChosen={async (msg) => { setEvening(false); setToast(msg); await load(); }} />}
         {toast && <div className="toast fade-in" role="status">{toast}</div>}
       </div>

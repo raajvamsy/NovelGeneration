@@ -11,7 +11,7 @@ export default function Reward({ r, state, onClose }: { r: any; state: any; onCl
     <div className="overlay fade-in" role="dialog" aria-label="Quest complete">
       <div className="inner" style={{ minHeight: '100dvh' }}>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(var(--ink), var(--plum2) 30%, var(--teal) 30%)' }} />
-        <div style={{ position: 'absolute', left: 0, right: 0, top: '28%', height: 300 }}><Scene opts={sceneOpts(state)} /></div>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: '28%', height: 300 }}><Scene opts={{ ...sceneOpts(state), people: [] }} /></div>
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(43,30,63,.74)' }} />
         <div className="confetti" aria-hidden>
           {Array.from({ length: 36 }, (_, i) => <i key={i} style={{ position: 'absolute', left: `${(i * 53) % 100}%`, top: -20, width: i % 3 ? 8 : 12, height: i % 3 ? 8 : 12, background: COLORS[i % 5], animation: `fall ${2.2 + (i % 5) * 0.4}s ${(i % 7) * 0.15}s linear both` }} />)}

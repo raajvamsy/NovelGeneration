@@ -1,6 +1,7 @@
 'use client';
 import { STATS, VILLAGERS } from '@/lib/content';
 import { Icon, Scene, Villager } from './Pix';
+import Strollers from './Strollers';
 
 export function sceneOpts(state: any) {
   const bram = state.villagers.find((v: any) => v.key === 'bram');
@@ -13,7 +14,7 @@ export function sceneOpts(state: any) {
   } as const;
 }
 
-export default function Village({ state, onComplete, onFocus, onEvening }: any) {
+export default function Village({ state, onComplete, onFocus, onEvening, cheer }: any) {
   const p = state.player;
   const done = state.quests.filter((q: any) => q.done).length;
   const allDone = state.quests.length > 0 && done === state.quests.length;
@@ -43,9 +44,10 @@ export default function Village({ state, onComplete, onFocus, onEvening }: any) 
           </div>
         </div>
         <div style={{ height: 'min(82vw, 330px)', position: 'relative' }}>
-          <Scene opts={sceneOpts(state)} />
+          <Scene opts={{ ...sceneOpts(state), people: [] }} />
+          <Strollers who={['juno', 'mira', 'you', 'bram', 'pip']} cheer={cheer} />
           {latest && (
-            <div className="card fade-in" style={{ position: 'absolute', top: 18, right: 12, padding: '8px 10px', fontSize: 13, fontWeight: 800, maxWidth: 190, lineHeight: 1.3 }}>
+            <div className="card fade-in" style={{ position: 'absolute', top: 18, right: 12, zIndex: 1000, padding: '8px 10px', fontSize: 13, fontWeight: 800, maxWidth: 190, lineHeight: 1.3 }}>
               {VILLAGERS[latest.v.key as keyof typeof VILLAGERS].name} remembers {latest.m.text}.
             </div>
           )}
