@@ -72,7 +72,7 @@ export default function FocusTimer({ quest, onClose, onFinish }: { quest: any; o
             <div style={{ fontWeight: 800, color: 'var(--lav2)', fontSize: 17 }}>{purpose}</div>
             <div className="n" style={{ fontSize: 84, lineHeight: 1, color: phase === 'paused' ? 'var(--lav)' : 'var(--peach)' }} aria-live="off">{mm}:{ss}</div>
             <div className="bar" style={{ width: '80%', height: 16, background: 'var(--plum)' }}><i style={{ width: `${pct * 100}%`, background: 'var(--peach)' }} /></div>
-            <Villager who="pip" scale={5} className={phase === 'running' ? 'bob' : ''} />
+            <Villager who="pip" scale={5} anim="idle" />
             <div style={{ color: 'var(--lav2)', fontWeight: 700, fontSize: 14 }}>{phase === 'paused' ? (autoPaused ? 'Paused while you were away.' : 'Paused.') : 'Pip is reading quietly beside you.'}</div>
             <div style={{ display: 'flex', gap: 12, width: '100%' }}>
               <button className="btn ghost" style={{ color: 'var(--ink)' }} onClick={() => { setAutoPaused(false); setPhase(phase === 'running' ? 'paused' : 'running'); }}>

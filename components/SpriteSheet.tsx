@@ -7,11 +7,12 @@ export type Anim = { row: number; frames: number; loop?: boolean };
 export type Sheet = { src: string; cell: number; fps: number; smooth?: boolean; anims: Record<string, Anim> };
 
 export const SHEETS: Record<string, Sheet> = {
-  // Generated once in Flow, sliced, feet aligned and cleaned by scripts/sprites. Walk passes legcheck.py.
-  bram: {
-    src: '/sprites/bram.png', cell: 128, fps: 8, smooth: true,
-    anims: { idle: { row: 0, frames: 4 }, walk: { row: 1, frames: 8 }, cheer: { row: 2, frames: 4, loop: false } },
-  },
+  // Generated once in Flow, sliced, feet aligned and cleaned by scripts/sprites. Walks pass legcheck.py.
+  bram: { src: '/sprites/bram.png', cell: 128, fps: 8, smooth: true, anims: { idle: { row: 0, frames: 4 }, walk: { row: 1, frames: 8 }, cheer: { row: 2, frames: 4, loop: false } } },
+  mira: { src: '/sprites/mira.png', cell: 128, fps: 8, smooth: true, anims: { idle: { row: 0, frames: 4 }, walk: { row: 1, frames: 8 }, cheer: { row: 2, frames: 4, loop: false } } },
+  juno: { src: '/sprites/juno.png', cell: 128, fps: 8, smooth: true, anims: { idle: { row: 0, frames: 4 }, walk: { row: 1, frames: 8 }, cheer: { row: 2, frames: 4, loop: false } } },
+  pip: { src: '/sprites/pip.png', cell: 128, fps: 8, smooth: true, anims: { idle: { row: 0, frames: 4 }, walk: { row: 1, frames: 8 }, cheer: { row: 2, frames: 4, loop: false } } },
+  you: { src: '/sprites/you.png', cell: 128, fps: 8, smooth: true, anims: { idle: { row: 0, frames: 4 }, walk: { row: 1, frames: 8 }, cheer: { row: 2, frames: 4, loop: false } } },
 };
 
 export function SpriteSheet({ who, anim = 'idle', scale = 4, then = 'idle', onTap }: {
@@ -46,7 +47,7 @@ export function SpriteSheet({ who, anim = 'idle', scale = 4, then = 'idle', onTa
       aria-hidden
       onClick={onTap}
       style={{
-        display: 'inline-block', width: s, height: s, imageRendering: sheet.smooth ? 'auto' : 'pixelated', cursor: onTap ? 'pointer' : undefined,
+        display: 'inline-block', flexShrink: 0, width: s, height: s, imageRendering: sheet.smooth ? 'auto' : 'pixelated', cursor: onTap ? 'pointer' : undefined,
         backgroundImage: `url(${sheet.src})`,
         backgroundSize: `${8 * s}px auto`,
         backgroundPosition: `${-i * s}px ${-a.row * s}px`,

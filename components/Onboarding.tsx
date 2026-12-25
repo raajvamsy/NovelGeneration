@@ -30,7 +30,7 @@ export default function Onboarding({ onDone }: { onDone: (s: any) => void }) {
         {[0, 1, 2].map((i) => <i key={i} style={{ flex: 1, height: 6, borderRadius: 3, background: i <= step ? 'var(--peach)' : 'rgba(255,255,255,.25)' }} />)}
       </div>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, padding: '14px 20px 0', height: 230 }}>
-        <Villager who="mira" scale={8} className="bob" />
+        <Villager who="mira" scale={7} />
         <div className="card fade-in" key={step} style={{ padding: '12px 14px', marginBottom: 34, fontWeight: 700, fontSize: 16, lineHeight: 1.35 }}>
           <div className="eyebrow" style={{ color: 'var(--coral2)', marginBottom: 4 }}>Mira · Lantern keeper</div>
           {LINES[step]}

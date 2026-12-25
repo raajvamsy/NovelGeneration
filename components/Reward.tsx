@@ -27,7 +27,7 @@ export default function Reward({ r, state, onClose }: { r: any; state: any; onCl
               <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}><span>{st.name}</span><span className="n">{r.statFrom} → {r.statTo}</span></div>
               <div className="bar" style={{ margin: '8px 0 16px', height: 14 }}><i style={{ width: `${Math.min(100, r.statTo * 5)}%`, background: st.color }} /></div>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', background: 'var(--wall)', borderRadius: 12, padding: '10px 12px' }}>
-                <Villager who={r.villager} scale={3} />
+                <Villager who={r.villager} scale={3} anim="cheer" />
                 <div style={{ fontWeight: 700, fontSize: 15, lineHeight: 1.35 }}>{r.villagerLine}</div>
               </div>
               {r.leveled ? (

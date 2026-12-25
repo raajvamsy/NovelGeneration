@@ -6,7 +6,6 @@ import { SHEETS, SpriteSheet } from './SpriteSheet';
 function Portrait({ who }: { who: string }) {
   const [anim, setAnim] = useState('idle');
   const [n, setN] = useState(0);
-  if (!SHEETS[who]) return <Villager who={who} scale={4} />;
   return <SpriteSheet key={n} who={who} anim={anim} scale={0.75} onTap={() => { setAnim('cheer'); setN(n + 1); }} />;
 }
 
